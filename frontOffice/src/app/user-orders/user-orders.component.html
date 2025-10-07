@@ -1,0 +1,184 @@
+<app-navbar></app-navbar>
+<div class="container mt-5">
+  <h1 class="mb-4 text-center">My Orders</h1>
+
+  <div class="d-flex gap-4">
+    <div class="d-flex flex-column" style="flex: 1; max-width: 250px">
+      <h2>Restaurants</h2>
+      <select
+        name="restaurant"
+        id="restaurant"
+        class="form-select mb-3"
+        [(ngModel)]="selectedRestaurant"
+        (change)="onRestaurantChange()"
+      >
+        <option value="all" selected>All Restaurants</option>
+        @for(restaurant of restaurants; track restaurant) {
+        <option [value]="restaurant.id">{{ restaurant.name }}</option>
+        }
+      </select>
+
+      <h2 class="mt-5">Time Line</h2>
+      <select
+        name="timeLine"
+        id="timeLine"
+        class="form-select"
+        [(ngModel)]="selectedTimeLine"
+        (change)="onTimeLineChange()"
+      >
+        <option value="all" selected>All Time</option>
+        <option value="7">Last 7 Days</option>
+        <option value="30">Last 30 Days</option>
+        <option value="60">Last 60 Days</option>
+        <option value="personalized">Personalized</option>
+      </select>
+      <div *ngIf="selectedTimeLine === 'personalized'">
+        <br />
+        From
+        <input
+          type="date"
+          class="form-control"
+          placeholder="From"
+          [(ngModel)]="fromDate"
+          (change)="onDateChange()"
+        />
+        <small *ngIf="fromDate"></small>
+        To
+        <input
+          type="date"
+          class="form-control"
+          placeholder="To"
+          [(ngModel)]="toDate"
+          (change)="onDateChange()"
+        />
+        <small *ngIf="toDate"></small>
+      </div>
+      <div class="d-grid mt-5">
+        <mat-chip-listbox
+          class="mat-mdc-chip-set-stacked"
+          aria-label="Cutest dog breeds"
+          [value]="selectedState"
+          (change)="onChipChange($event.value)"
+        >
+          @for (state of orderStates; track state) {
+          <mat-chip-option [selected]="state === selectedState">{{
+            state
+          }}</mat-chip-option>
+          }
+        </mat-chip-listbox>
+      </div>
+      <div class="d-grid mt-5">
+        <mat-chip-listbox
+          class="mat-mdc-chip-set-stacked"
+          aria-label="Cutest dog breeds"
+          [value]="stateDefaultPaidState"
+          (change)="onStatePaidRequestChange($event.value)"
+        >
+          @for (state of paidState; track state) {
+          <mat-chip-option [selected]="state === stateDefaultPaidState">{{
+            state
+          }}</mat-chip-option>
+          }
+        </mat-chip-listbox>
+      </div>
+    </div>
+
+    <div style="flex: 3">
+      <div class="d-flex flex-column">
+        <div class="text-center text-muted" *ngIf="orders.length === 0">
+          <p>No orders found.</p>
+        </div>
+        <div *ngFor="let order of pageOrders" class="mb-4">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <div class="row align-items-center">
+                <div class="col-md-8 mb-2 mb-md-0 text-muted">
+                  <div
+                    class="d-flex justify-content-between align-items-center gap-3 flex-wrap"
+                  >
+                    <div>
+                      <strong>Date:</strong>
+                      {{ order.date | date : "dd/MM/yyyy" }}
+                    </div>
+                    <div>
+                      <strong>Total:</strong> {{ order.price | currency }}
+                    </div>
+                    <div
+                      [ngStyle]="{
+                        color:
+                          order.state === 'cancel'
+                            ? 'gray'
+                            : order.paid
+                            ? 'green'
+                            : 'red'
+                      }"
+                    >
+                      <strong>
+                        {{
+                          order.state === "cancel"
+                            ? "Canceled"
+                            : order.paid
+                            ? "Paid"
+                            : "Not Paid"
+                        }}
+                      </strong>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 d-flex justify-content-md-end gap-3">
+                  <button
+                    class="btn btn-dark"
+                    (click)="viewOrderDetails(order._id)"
+                    title="View Details"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      height="20px"
+                      viewBox="0 -960 960 960"
+                      width="20px"
+                      fill="white"
+                    >
+                      <path d="M400-280v-400l200 200-200 200Z" />
+                    </svg>
+                  </button>
+                  <button
+                    class="btn btn-danger"
+                    *ngIf="
+                      canCancelOrder(order.date) && order.state != 'cancel'
+                    "
+                    (click)="updateOrder(order._id)"
+                    title="Delete Order"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      height="24px"
+                      viewBox="0 -960 960 960"
+                      width="24px"
+                      fill="white"
+                    >
+                      <path
+                        d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+            *ngIf="orders.length > 5"
+            class="d-flex justify-content-end mt-4"
+          >
+            <mat-paginator
+              [length]="orders.length"
+              [pageSize]="5"
+              aria-label="Select page"
+              (page)="onPageChange($event)"
+            >
+            </mat-paginator>
+          </div>
+      </div>
+    </div>
+  </div>
+</div>

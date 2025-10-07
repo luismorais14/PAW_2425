@@ -1,0 +1,118 @@
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link rel="stylesheet" href="/stylesheets/createOrUpdateMeal.css">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<div class="container min-vh-100 d-flex flex-column justify-content-center">
+    <div class="text-center mb-4">
+      <% if (Object.keys(data).length === 0) { %><h1 class="display-5 fw-semibold">New Restaurant</h1><% } else { %><h1 class="display-5 fw-semibold">Update Restaurant</h1><% } %>
+    </div>
+
+    <form enctype="multipart/form-data" class="bg-white shadow rounded p-4" id="formData" method="POST">
+        <div class="row justify-content-around g-4">
+            <div class="col-12">
+                <label for="name" class="form-label fs-5">Restaurant Name</label>
+                <input class="form-control" type="text" name="name" id="name" value="<%=data.name%>" maxlength="75" minlength="1" required>
+            </div>
+            <div class="col-12 mt-3">
+                <div class="col-12">
+                    <label for="formFile" class="form-label fs-5">Upload Image</label>
+                    <input class="form-control" type="file" id="inputImage" accept=".png, .jpg, .jpeg">
+                  </div>
+                  <div class="col-8 position-relative mx-auto mt-3">
+                    <button type="button" id="scrollLeft" class="btn btn-light position-absolute top-50 start-0 translate-middle-y z-3 shadow" hidden="true"><</button>
+                    <button type="button" id="scrollRight" class="btn btn-light position-absolute top-50 end-0 translate-middle-y z-3 shadow" hidden="true">></button>
+                    
+                    <div id="preview-images" class="d-flex flex-wrap gap-3 p-2 border rounded justify-content-center" style="scroll-behavior: smooth;">
+                      <div class="preview-card shadow-sm border position-relative">
+                        <img src="" alt="" class="img-fluid" id="img-preview" hidden="true">
+                        <button class="remove-btn btn btn-sm btn-danger position-absolute top-0 end-0 m-1" hidden="true" id="buttonImg">x</button>
+                      </div>
+                    </div>
+                  </div>
+            </div>
+            <div class="col-5 mt-3">
+                <div>
+                    <label for="about" class="form-label fs-5 col-5">About</label>
+                    <div class="input-group" id="about">
+                        <textarea class="form-control" name="about"
+                            rows="3" maxlength="4000" minlength="1" required><%=data.about%></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="col-5 mt-3">
+                <label for="payment" class="form-label fs-5 col-5">Payment Methods</label><br>
+                <div class="btn-group" id="payment" role="group" aria-label="Basic checkbox toggle button group">
+                    <input type="checkbox" class="btn-check" id="btncheck1" name="payment[]" value="Money" autocomplete="off">
+                    <label class="btn btn-outline-primary" for="btncheck1">Money</label>
+                  
+                    <input type="checkbox" class="btn-check" id="btncheck2" name="payment[]" value="MBway" autocomplete="off">
+                    <label class="btn btn-outline-primary" for="btncheck2">MBway</label>
+                  
+                    <input type="checkbox" class="btn-check" id="btncheck3" name="payment[]" value="Visa/Mastercard" autocomplete="off">
+                    <label class="btn btn-outline-primary" for="btncheck3">Visa/Mastercard</label>
+                  </div>
+            </div>
+            <div class="col-5 mt-3">
+                <div class="">
+                    <h4>Location</h4>
+                    <div class="d-flex align-items-center">
+                        <img src="/images/pin-de-localizacao.png" alt="No Img" class="img-fluid rounded-circle me-2"
+                            style="width: 32px; height: 32px;">
+                        <input class="form-control form-control-lg" style="width: 75%;" type="text"
+                            value="<%=data.address%>" aria-label="Location input" name="address" minlength="10" maxlength="150" required>
+                    </div>
+                </div>
+            </div>
+            <div class="col-5 mt-3">
+                <div class="">
+                    <h4>Contacts</h4>
+                    <div class="mb-3">
+                        <label for="formGroupExampleInput3" class="form-label">Email</label>
+                        <input value="<%= (data.contacts && data.contacts.email) || ''%>" type="text" class="form-control"
+                            id="formGroupExampleInput3" name="email" placeholder="Restaurant Email Address..." required/>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Phone Number</label>
+                        <div class="row g-2" id="contacts">
+                            <div class="col-4">
+                                <select class="form-select" name="dial_code" aria-label="Country Dial Code">
+                                    <% codes.forEach(function(code) { %>
+                                        <option value="<%= code.dial_code %>">
+                                            <%= code.name %> (<%= code.dial_code %>)
+                                        </option>
+                                        <% }); %>
+                                </select>
+                            </div>
+                            <div class="col-8">
+                                <input type="number" class="form-control" id="formGroupExampleInput4" name="phone"
+                                    placeholder="Phone Number..." required/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+          
+        <div class="text-center mt-4">
+          <button type="button" class="btn btn-outline-secondary px-4 py-2" name="type" onclick="window.location.href='/home'">Cancel</button>
+          <% if (Object.keys(data).length > 0) {%>
+            <button type="submit" class="btn btn-outline-danger px-4 py-2" name="type" value="Delete">Delete</button>
+            <button type="submit" class="btn btn-outline-success px-4 py-2" name="type" value="update">Submit</button>
+          <%} else {%>
+            <button type="submit" class="btn btn-outline-success px-4 py-2" name="type" value="create">Submit</button>
+         <% }%>
+        </div>
+      </form>
+    </div>
+
+<script>
+    let imagesBD = <%- JSON.stringify(data.images || [])%>;
+    let number = <%- JSON.stringify((data.contacts && data.contacts.phone|| '')) %>;
+    let payment = <%- JSON.stringify(data.payment || []) %>;
+    let idRestaurant = <%- JSON.stringify(data._id || '') %>;
+</script>
+<script src="/javascript/createOrUpdateRestaurant.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>

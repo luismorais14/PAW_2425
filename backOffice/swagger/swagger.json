@@ -1,0 +1,1119 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "API da plataforma de gestão de restaurantes",
+    "version": "1.0.0",
+    "title": "Restaurant Platform API",
+    "contact": {
+      "email": "8230238@estg.ipp.pt"
+    }
+  },
+  "host": "localhost:3000",
+  "basePath": "/api",
+  "schemes": ["http"],
+  "tags": [
+    {
+      "name": "Auth",
+      "description": "Autenticação e gestão de utilizador"
+    },
+    {
+      "name": "Cart",
+      "description": "Carrinho de compras"
+    },
+    {
+      "name": "Order",
+      "description": "Gestão de encomendas"
+    },
+    {
+      "name": "Restaurant",
+      "description": "Informações de restaurantes"
+    },
+    {
+      "name": "Review",
+      "description": "Avaliações e comentários"
+    },
+    {
+      "name": "Ingredients",
+      "description": "Informações nutricionais"
+    }
+  ],
+  "paths": {
+    "/login": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Login do utilizador",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "responses": {
+          "200": {
+            "description": "Sucesso"
+          },
+          "400": {
+            "description": "Erro de validação"
+          }
+        }
+      }
+    },
+    "/register": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Registo de utilizador",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "responses": {
+          "200": {
+            "description": "Sucesso"
+          },
+          "400": {
+            "description": "Erro de validação"
+          }
+        }
+      }
+    },
+    "/resetPassword": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Reset da password",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "responses": {
+          "200": {
+            "description": "Sucesso"
+          },
+          "400": {
+            "description": "Erro de validação"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ]
+      }
+    },
+    "/updateUser": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Atualizar dados do utilizador",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "responses": {
+          "200": {
+            "description": "Sucesso"
+          },
+          "400": {
+            "description": "Erro de validação"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ]
+      }
+    },
+    "/deleteUser": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Eliminar conta do utilizador",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "responses": {
+          "200": {
+            "description": "Sucesso"
+          },
+          "400": {
+            "description": "Erro de validação"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ]
+      }
+    },
+    "/getUser": {
+      "get": {
+        "tags": ["Auth"],
+        "summary": "Obter dados do utilizador",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "responses": {
+          "200": {
+            "description": "Sucesso"
+          },
+          "400": {
+            "description": "Erro de validação"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ]
+      }
+    },
+    "/addToCart": {
+      "post": {
+        "tags": ["Cart"],
+        "summary": "Adicionar prato ao carrinho",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "responses": {
+          "200": {
+            "description": "Item added with sucess!",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "idUser": {
+                  "type": "string"
+                },
+                "idRestaurant": {
+                  "type": "string"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "idMeal": {
+                        "type": "string"
+                      },
+                      "quantity": {
+                        "type": "number"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "price": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error adding meal to cart!"
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "idUser": {
+                  "type": "string"
+                },
+                "idMeal": {
+                  "type": "string"
+                },
+                "idRestaurant": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "multiply": {
+                  "type": "number"
+                }
+              },
+              "required": ["idUser", "idMeal", "quantity", "price"]
+            }
+          }
+        ]
+      }
+    },
+    "/deleteItem": {
+      "post": {
+        "tags": ["Cart"],
+        "summary": "Remover prato do carrinho",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "responses": {
+          "200": {
+            "description": "Item removed with sucess",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "cart": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Cart or item or meal not found"
+          },
+          "500": {
+            "description": "Error removing meal!"
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "idUser": {
+                  "type": "string"
+                },
+                "idMeal": {
+                  "type": "string"
+                }
+              },
+              "required": ["idUser", "idMeal"]
+            }
+          }
+        ]
+      }
+    },
+    "/listCart/{id}": {
+      "get": {
+        "tags": ["Cart"],
+        "summary": "Listar itens do carrinho",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "responses": {
+          "200": {
+            "description": "sucess",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "meals": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "cart": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Cart is empty or not found"
+          },
+          "500": {
+            "description": "Error listing cart!"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID do utilizador"
+          }
+        ]
+      }
+    },
+    "/removeCart/{id}": {
+      "post": {
+        "tags": ["Cart"],
+        "summary": "Apagar carrinho",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "responses": {
+          "200": {
+            "description": "removed with success",
+            "schema": {
+              "type": "object"
+            }
+          },
+          "404": {
+            "description": "Cart not found"
+          },
+          "500": {
+            "description": "Error deleting cart!"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID do utilizador"
+          }
+        ]
+      }
+    },
+    "/restaurant/{id}/meal/{idMeal}": {
+      "get": {
+        "tags": ["Cart"],
+        "summary": "Carregar página de um prato com dados nutricionais",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID do restaurante"
+          },
+          {
+            "name": "idMeal",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID do prato"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dish informations",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "meal": {
+                  "type": "object"
+                },
+                "nutrients": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Dish not found"
+          },
+          "500": {
+            "description": "Error find dish"
+          }
+        }
+      }
+    },
+    "/orderCreate": {
+      "get": {
+        "tags": ["Order"],
+        "summary": "Criar nova encomenda",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "cart": {
+                  "type": "object"
+                },
+                "restaurant": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Cart or restaurant not found"
+          },
+          "500": {
+            "description": "Error getting data"
+          }
+        },
+        "parameters": [
+          {
+            "name": "idUser",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "ID do utilizador"
+          }
+        ]
+      }
+    },
+    "/finishOrder": {
+      "post": {
+        "tags": ["Order"],
+        "summary": "Finalizar encomenda",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "type": "object"
+            }
+          },
+          "403": {
+            "description": "User blocked"
+          },
+          "404": {
+            "description": "User not found"
+          },
+          "405": {
+            "description": "Missing data"
+          },
+          "500": {
+            "description": "Error creating"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "order",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "idUser": {
+                  "type": "string"
+                },
+                "idRestaurant": {
+                  "type": "string"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "price": {
+                  "type": "number"
+                },
+                "paymentMethod": {
+                  "type": "string"
+                },
+                "deliveryMethod": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "idUser",
+                "idRestaurant",
+                "items",
+                "price",
+                "paymentMethod",
+                "deliveryMethod"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/order/{id}": {
+      "post": {
+        "tags": ["Order"],
+        "summary": "Atualizar estado da encomenda",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "404": {
+            "description": "Order not founded"
+          },
+          "500": {
+            "description": "Error found"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "type": "string"
+                }
+              },
+              "required": ["state"]
+            }
+          }
+        ]
+      },
+      "get": {
+        "tags": ["Order"],
+        "summary": "Obter encomenda por ID",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "responses": {
+          "200": {
+            "description": "Order founded"
+          },
+          "403": {
+            "description": "Access denied"
+          },
+          "500": {
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID da encomenda"
+          }
+        ]
+      }
+    },
+    "/user/orders": {
+      "get": {
+        "tags": ["Order"],
+        "summary": "Listar encomendas do utilizador",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "responses": {
+          "200": {
+            "description": "User orders",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          },
+          "400": {
+            "description": "User not found"
+          },
+          "500": {
+            "description": "Error get orders"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "rest",
+            "in": "query",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "statePayment",
+            "in": "query",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "type": "string",
+            "format": "date",
+            "required": false
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "type": "string",
+            "format": "date",
+            "required": false
+          }
+        ]
+      }
+    },
+    "/restaurantsOrderedByUser": {
+      "get": {
+        "tags": ["Order"],
+        "summary": "Restaurantes onde o utilizador já encomendou",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "responses": {
+          "200": {
+            "description": "List of restaurants",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          },
+          "400": {
+            "description": "User not authenticated"
+          },
+          "500": {
+            "description": "Error finding"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ]
+      }
+    },
+    "/restaurant/{id}": {
+      "get": {
+        "tags": ["Restaurant"],
+        "summary": "Obter restaurante por ID",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "responses": {
+          "200": {
+            "description": "Informações do restaurante, pratos, avaliações",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "restaurant": {
+                  "type": "object"
+                },
+                "meals": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "topDish": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "averageRating": {
+                  "type": "number"
+                },
+                "totalReviews": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Restaurante não encontrado"
+          },
+          "500": {
+            "description": "Erro interno"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID do restaurante"
+          }
+        ]
+      }
+    },
+    "/getRestaurants": {
+      "get": {
+        "tags": ["Restaurant"],
+        "summary": "Listar todos os restaurantes",
+        "responses": {
+          "200": {
+            "description": "Lista de restaurantes",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          },
+          "500": {
+            "description": "Erro ao obter restaurantes"
+          }
+        }
+      }
+    },
+    "/restaurant/{restaurantId}/reviewsPreview": {
+      "get": {
+        "tags": ["Review"],
+        "summary": "Obter resumo das avaliações",
+        "description": "Retorna até 5 avaliações mais recentes de um restaurante, com opção de continuar a partir de uma posição específica.",
+        "parameters": [
+          {
+            "name": "restaurantId",
+            "in": "path",
+            "required": true,
+            "description": "ID do restaurante",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "position",
+            "in": "query",
+            "required": false,
+            "description": "Posição de início da paginação (valor inteiro)",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "produces": ["application/json"],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "Reviews": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Review"
+                      }
+                    },
+                    "hasMore": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Erro de validação"
+          },
+          "500": {
+            "description": "Erro interno do servidor"
+          }
+        }
+      }
+    },
+    "/restaurant/{restaurantId}/reviews": {
+      "get": {
+        "tags": ["Review"],
+        "summary": "Obter avaliações por restaurante",
+        "description": "Retorna todas as avaliações associadas a um restaurante específico.",
+        "parameters": [
+          {
+            "name": "restaurantId",
+            "in": "path",
+            "required": true,
+            "description": "ID do restaurante",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Review"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Erro de validação"
+          },
+          "500": {
+            "description": "Erro interno do servidor"
+          }
+        }
+      }
+    },
+    "/createReview": {
+      "post": {
+        "tags": ["Review"],
+        "summary": "Criar nova avaliação",
+        "description": "Permite ao utilizador autenticado criar uma nova avaliação de um restaurante, desde que tenha pelo menos uma encomenda entregue nesse restaurante.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "restaurant": {
+                    "type": "string",
+                    "description": "ID do restaurante a avaliar"
+                  },
+                  "rating": {
+                    "type": "number",
+                    "format": "float",
+                    "description": "Avaliação atribuída (por exemplo, 4.5)"
+                  },
+                  "comment": {
+                    "type": "string",
+                    "description": "Comentário do utilizador"
+                  },
+                  "author": {
+                    "type": "string",
+                    "description": "Nome do autor da avaliação"
+                  },
+                  "uploadedImages": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Lista de URLs das imagens carregadas"
+                  }
+                },
+                "required": ["restaurant", "rating", "comment", "author"]
+              }
+            }
+          }
+        },
+        "produces": ["application/json"],
+        "responses": {
+          "200": {
+            "description": "Sucesso"
+          },
+          "400": {
+            "description": "Erro de validação"
+          },
+          "401": {
+            "description": "Não autorizado"
+          },
+          "500": {
+            "description": "Erro interno do servidor"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ]
+      }
+    },
+    "/restaurant/{restaurantId}/reviews/{userId}": {
+      "get": {
+        "tags": ["Review"],
+        "summary": "Obter avaliação do utilizador",
+        "description": "Retorna a avaliação feita por um utilizador específico a um restaurante.",
+        "parameters": [
+          {
+            "name": "restaurantId",
+            "in": "path",
+            "required": true,
+            "description": "ID do restaurante",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "description": "ID do utilizador",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "produces": ["application/json"],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Review",
+                  "example": {
+                    "_id": "6650e940abcd234522a2c999",
+                    "user": "Ana Rocha",
+                    "rating": 4,
+                    "comment": "Gostei bastante do serviço.",
+                    "date": "2024-05-17T13:45:00.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Erro de validação"
+          },
+          "500": {
+            "description": "Erro interno do servidor"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ]
+      }
+    },
+    "/canUserMakeReview/{restaurantId}": {
+      "get": {
+        "tags": ["Review"],
+        "summary": "Verificar se o utilizador pode avaliar",
+        "description": "Verifica se o utilizador autenticado pode fazer uma avaliação a um restaurante com base em encomendas entregues.",
+        "parameters": [
+          {
+            "name": "restaurantId",
+            "in": "path",
+            "required": true,
+            "description": "ID do restaurante a verificar",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "produces": ["application/json"],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "canReview": {
+                      "type": "boolean",
+                      "description": "Indica se o utilizador pode fazer uma avaliação"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autorizado"
+          },
+          "500": {
+            "description": "Erro interno do servidor"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ]
+      }
+    },
+    "/ingredientsInformation": {
+      "get": {
+        "tags": ["Ingredients"],
+        "summary": "Obter informações sobre ingredientes",
+        "description": "Consulta informações detalhadas sobre um ingrediente específico usando a API do Spoonacular.",
+        "parameters": [
+          {
+            "name": "value",
+            "in": "query",
+            "required": true,
+            "description": "ID do ingrediente a ser consultado",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "produces": ["application/json"],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Erro de validação"
+          },
+          "404": {
+            "description": "Ingrediente não encontrado"
+          },
+          "500": {
+            "description": "Erro interno do servidor"
+          }
+        }
+      }
+    },
+    "/ingredients": {
+      "get": {
+        "tags": ["Ingredients"],
+        "summary": "Pesquisar ingredientes",
+        "description": "Pesquisa ingredientes com base em um termo fornecido, utilizando a API do Spoonacular.",
+        "parameters": [
+          {
+            "name": "value",
+            "in": "query",
+            "required": true,
+            "description": "Termo de pesquisa do ingrediente",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "produces": ["application/json"],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Erro de validação"
+          },
+          "404": {
+            "description": "Nenhum ingrediente encontrado"
+          },
+          "500": {
+            "description": "Erro interno do servidor"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {},
+  "securityDefinitions": {
+    "jwt": {
+      "type": "apiKey",
+      "name": "x-access-token",
+      "in": "header"
+    }
+  }
+}

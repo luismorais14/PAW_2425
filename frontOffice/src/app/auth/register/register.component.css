@@ -1,0 +1,19 @@
+body {
+  background-color: #fffaf0;
+  height: 100vh;
+}
+
+.rounded-5 {
+  max-width: 900px;
+  width: 100%;
+}
+
+#submitBtn {
+  background-color: orange;
+  color: white;
+  border-color: orange;
+}
+
+#submitBtn:hover {
+  background-color: rgb(182, 122, 11);
+}

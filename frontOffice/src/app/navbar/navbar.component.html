@@ -1,0 +1,283 @@
+<body>
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid d-flex align-items-center sticky-top">
+      <a href="#" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDark">
+        <img
+          src="https://cdn-icons-png.flaticon.com/128/5358/5358649.png"
+          class="burgerImg"
+          alt="Burger Icon"
+        />
+      </a>
+
+      <div class="d-flex align-items-center me-auto ms-2">
+        <a href="/home" class="text-decoration-none">
+          <span
+            class="fw-semibold fs-4 text-dark"
+            style="letter-spacing: 0.5px"
+          >
+            Flaz<span class="text-success"> Company</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="d-flex align-items-center">
+        @if (isAuth) {
+        <a
+          href="#"
+          data-bs-toggle="offcanvas"
+          (click)="loadCart()"
+          data-bs-target="#offcanvasRight"
+          class="position-relative"
+          style="display: inline-block"
+        >
+          <img
+            src="http://localhost:3000/images/car.png"
+            click="loadCart()"
+            style="margin-right: 30px"
+            class="burgerImg"
+            alt="Burger Icon"
+          />
+          <button
+            type="button"
+            class="btn btn-success rounded-circle position-absolute bottom-0 end-0 m-3 p-0 d-flex justify-content-center align-items-center"
+            style="width: 22px; height: 22px"
+          >
+            <span style="font-size: 12px">{{
+              cartItemCount > 0 ? cartItemCount : 0
+            }}</span>
+          </button>
+        </a>
+        } @if (!isAuth) {
+        <a href="http://localhost:4200/login" class="btn me-2">Login</a>
+        <a href="http://localhost:4200/register" class="btn">Register</a>
+        }
+      </div>
+    </div>
+  </nav>
+
+  <!--Side Bar Esquerda-->
+  <div
+    class="offcanvas offcanvas-start text-bg-dark"
+    tabindex="-1"
+    id="offcanvasDark"
+    aria-labelledby="offcanvasDarkLabel"
+  >
+    @if (isAuth) {
+    <div class="offcanvas-header">
+      <a
+        class="nav-link py-3 px-4 d-flex align-items-center sidebar-link"
+        style="color: rgb(176, 180, 184)"
+        [routerLink]="'/profile'"
+      >
+        <img
+          src="http://localhost:3000/images/userPerfil.png"
+          alt="Perfil"
+          style="width: 45px; margin-right: 12px"
+        />
+        <div class="d-flex flex-column">
+          <span style="color: white; font-weight: 600">{{ user?.name }}</span>
+          <span style="color: #9ca3af; font-size: 0.9em">Modificar perfil</span>
+        </div>
+      </a>
+
+      <button
+        type="button"
+        class="btn-close btn-close-white"
+        data-bs-dismiss="offcanvas"
+        aria-label="Close"
+      ></button>
+    </div>
+    }
+
+    <div class="offcanvas-body">
+      @if (isAuth) {
+      <a
+        class="nav-link py-3 px-4 d-flex align-items-center sidebar-link"
+        style="color: rgb(176, 180, 184)"
+        [routerLink]="['/Me/MyOrders']"
+      >
+        <img
+          src="http://localhost:3000/images/history.png"
+          alt="Dashboard"
+          style="width: 25px; margin-right: 12px"
+        />
+        My Orders
+      </a>
+
+      <a
+        class="nav-link py-3 px-4 d-flex align-items-center sidebar-link"
+        style="color: rgb(117, 119, 121); margin-top: 50px"
+        (click)="logout()"
+        style="cursor: pointer"
+      >
+        Terminar sessão
+      </a>
+      }
+      <a
+        class="nav-link py-3 px-4 d-flex align-items-center sidebar-link"
+        style="color: rgb(176, 180, 184); margin-top: 50px; font-size: 0.9rem"
+        href="http://localhost:3000"
+      >
+        Cria uma conta empresarial
+      </a>
+
+      <a
+        class="nav-link py-3 px-4 d-flex align-items-center sidebar-link"
+        style="color: rgb(176, 180, 184); font-size: 0.9rem; margin-top: -10px"
+        href="http://localhost:3000"
+      >
+        Adiciona o teu restaurante
+      </a>
+    </div>
+  </div>
+
+  @if (isAuth) {
+  <!--Side Bar Direita-->
+  <div
+    class="offcanvas offcanvas-end text-bg-dark"
+    style="width: 500px"
+    tabindex="-1"
+    id="offcanvasRight"
+    aria-labelledby="offcanvasRightLabel"
+  >
+    <div class="offcanvas-header">
+      <div class="d-flex w-100 align-items-center justify-content-between">
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close"
+        ></button>
+
+        <div
+          *ngIf="cartItems && cartItems.length > 0"
+          class="flex-grow-1 text-center"
+        >
+          <div class="timer-display">
+            <span id="minutes"></span>:<span id="seconds"></span>
+          </div>
+        </div>
+
+        <div *ngIf="cartItems && cartItems.length > 0">
+          <a (click)="removeCart()"
+            ><img
+              src="http://localhost:3000/images/delete2.png"
+              alt="Delete"
+              style="width: 25px"
+          /></a>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="cartItems && cartItems.length > 0; else emptyCart">
+      <div
+        class="offcanvas-body"
+        style="overflow-y: auto; max-height: calc(100vh - 80px)"
+      >
+        <div
+          *ngFor="let item of cartItems"
+          class="d-flex align-items-center justify-content-between px-3 py-2"
+        >
+          <a
+            class="nav-link d-flex align-items-center sidebar-link px-4"
+            style="color: rgb(176, 180, 184)"
+            href="#"
+          >
+            <img
+              src="http://localhost:3000/{{ item.images[0] }}"
+              alt="Dashboard"
+              style="width: 70px; margin-right: 12px; background-color: azure"
+              class="rounded-circle"
+            />
+            <div class="d-flex flex-column">
+              <span
+                style="color: white; font-weight: 600"
+                class="text-center"
+                >{{ item.name }}</span
+              >
+              <span style="color: #9ca3af; font-size: 0.9em"
+                >{{ item.price }}€</span
+              >
+            </div>
+          </a>
+
+          <div
+            class="d-inline-flex align-items-center bg-light rounded-pill px-3 py-1 gap-2"
+          >
+            <button
+              (click)="decreaseProduct(item)"
+              class="btn btn-sm p-0 border-0 bg-transparent"
+            >
+              <i class="bi bi-trash">-</i>
+            </button>
+
+            <span
+              style="
+                color: rgb(145, 129, 114);
+                margin-left: 5px;
+                margin-right: 5px;
+              "
+              ><b>{{ item.quantity }}</b></span
+            >
+
+            <button
+              (click)="increaseProduct(item)"
+              class="btn btn-sm p-0 border-0 bg-transparent"
+            >
+              <i class="bi bi-plus-lg">+</i>
+            </button>
+          </div>
+        </div>
+
+        <div class="px-3 py-2">
+          <p class="mt-3" style="margin-left: 25px">
+            <strong>Total do pedido: {{ totalOrder.toFixed(2) }}</strong> €
+          </p>
+        </div>
+
+        <div
+          class="d-flex flex-column justify-content-center align-items-center"
+        >
+          <a href="http://localhost:4200/order" class="btn btn-primary"
+            >Checkout</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <ng-template #emptyCart>
+      <div
+        class="offcanvas-body d-flex flex-column justify-content-center align-items-center"
+      >
+        <img
+          src="http://localhost:3000/images/grocery-cart.png"
+          alt=""
+          style="width: 150px"
+        />
+        <br />
+        <h5>Adicione artigos para iniciar um carrinho</h5>
+        <br />
+        <div class="text-center">
+          <p class="fs-6 mb-0" style="color: rgb(176, 180, 184)">
+            Assim que adicione algum produto ele será apresentado aqui, caso o
+            carrinho tenha mais de 10 minutos sem atividade ele sera limpo
+            automaticamente!
+          </p>
+        </div>
+        <br />
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-bs-dismiss="offcanvas"
+          onclick="window.location.href='/home'"
+        >
+          Fazer compras
+        </button>
+      </div>
+    </ng-template>
+  </div>
+  }
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>

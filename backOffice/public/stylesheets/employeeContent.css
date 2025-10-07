@@ -1,0 +1,31 @@
+body {
+    background-color: #f8f4f4 !important;
+}
+
+.content {
+    margin-left: 260px;
+    padding: 20px;
+}
+
+.content h2 {
+    color: rgb(141, 124, 102);
+}
+
+.content p {
+    color: rgb(151, 158, 165);
+}
+
+.content td {
+    color: rgb(98, 103, 107) !important;
+}
+
+.filter-bar button {
+    white-space: nowrap;
+}
+
+@media (max-width: 1000px) {
+    .content {
+        margin-left: 30px;
+        padding: 20px;
+    }
+}

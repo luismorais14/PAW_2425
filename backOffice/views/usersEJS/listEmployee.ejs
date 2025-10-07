@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Product Management</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <link href="/stylesheets/employeeContent.css" rel="stylesheet" /> 
+    </head>
+    <body>
+      <%-include('../partials/navbar', {restaurantName: name})%>
+
+        <% if (users.length === 0) { %>
+          <div class="d-flex justify-content-center align-items-center vh-100">
+            <div class="content text-center">
+              <img src="https://cdn-icons-png.flaticon.com/512/4076/4076549.png" style="width: 170px;">
+              <p class="fs-4 text-muted">No employees found. <br> Add new employees to see them listed here.</p>
+              <a href="/restaurant/<%=id%>/createEmployee" class="btn btn-primary">Add Employee</a>
+            </div>
+          </div>
+
+        <% } else { %>
+
+         
+          <div class="content">
+              <h2>Employee</h2>
+
+              <br>
+
+              <div class="d-flex align-items-center">
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="checkAll">
+                    <label class="form-check-label" for="flexSwitchCheckDefault">Check All</label>
+                </div>
+                <button type="button" class="btn btn-danger ms-auto fixed-rigth" id="deleteButton">Delete Checked's</button>
+              </div>
+              
+              <br> 
+
+              <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                      <tr>
+
+                        <th scope="col" class="text-secondary-emphasis">First Name</th>
+                        <th scope="col" class="text-secondary-emphasis">Last Name</th>
+                        <th scope="col" class="text-secondary-emphasis">Email</th>
+                        <th scope="col" class="text-secondary-emphasis">Phone</th>
+                        <th scope="col"></th>
+                        <th scope="col"></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+
+                      <% users.forEach(user => { %>
+                        <tr>
+                          <td><%= user.name %></td>
+                          <td><%= user.name %></td>
+                          <td><%= user.email %></td>
+                          <td><%= user.phoneNumber %></td>
+                          <td>      
+                            <input class="form-check-input row-checkbox" type="checkbox" value="" id="box<%= user.id %>">
+                          </td>
+                          <td>      
+                            <a href="/restaurant/<%=id%>/editEmployee/<%= user.id %>">
+                              <img src="https://cdn-icons-png.flaticon.com/512/5509/5509442.png" alt="Edit" width="20">
+                            </a>
+                          </td>
+                        </tr>
+                      <% }) %>
+                    </tbody>
+                </table>
+              </div>
+          </div>
+        <% } %> 
+
+        <div class="modal" tabindex="-1" id="removeModal">
+          <div class="modal-dialog">
+              <div class="modal-content">
+                  <div class="modal-header">
+                      <h5 class="modal-title">Warning</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                  </div>
+                  <div class="modal-body">
+                      <p>Are you sure you want to remove these users?</p>
+                  </div>
+                  <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                      <button type="button" class="btn btn-danger" id="confirmDelete">Delete</button>
+                      <div id="restaurantID" data-restaurant-id="<%= restaurant.id %>"></div> 
+                  </div>
+              </div>
+          </div>
+        </div>
+        
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="/javascript/employeeScript.js"></script>
+    </body>
+</html>

@@ -1,0 +1,184 @@
+<body>
+  <div class="sticky-top">
+    <app-navbar></app-navbar>
+  </div>
+
+  <div class="container py-5" style="margin-top: -30px">
+    <div
+      id="carouselAuto"
+      class="carousel slide mb-4"
+      data-bs-ride="carousel"
+      data-bs-interval="2000"
+    >
+      <div class="carousel-inner rounded">
+        <img
+          src="http://localhost:3000/images/back2.png"
+          style="max-width: 30px; margin-left: 10px"
+        />
+        <div
+          *ngFor="let image of restaurant?.images; let i = index"
+          class="carousel-item"
+          [class.active]="i === 0"
+        >
+          <img
+            [src]="'http://localhost:3000/' + image"
+            class="img-fluid w-100 rounded-4"
+            style="max-height: 300px; object-fit: cover"
+            alt="carousel image"
+          />
+        </div>
+      </div>
+    </div>
+
+    <h1>{{ restaurant?.name }}</h1>
+
+    <div class="info">
+      <span class="rating">{{ rating }} ★ ({{ totalReviews }} Reviews)</span>
+      <a (click)="openByDocument()" style="margin-left: 10px; color: inherit"
+        >Informações</a
+      >
+    </div>
+    <div class="info gray">
+      Toque para ver informações de pagamento e muito mais<br />
+      {{ restaurant?.name }}, {{ restaurant?.address }}
+    </div>
+
+    <br />
+
+    <h1 *ngIf="topMeal?.length > 0">Artigos em destaque</h1>
+    <br />
+
+    <div *ngIf="topMeal?.length > 0" class="row g-3" id="restaurantsRow">
+      <ng-container *ngFor="let top of topMeal">
+        <div class="col-6 col-sm-6 col-md-6 col-lg-4 col-xl-3">
+          <div class="card h-100 border-0">
+            <div
+              class="overflow-hidden position-relative"
+              style="height: 230px"
+            >
+              <img
+                (click)="openMeal(top?._id)"
+                src="http://localhost:3000/{{ top?.images[0] }}"
+                class="card-img-top h-100 w-100 object-fit-contain"
+                style="background-color: rgb(233, 227, 220)"
+                alt="..."
+              />
+              <button
+                type="button"
+                (click)="addToCart(top)"
+                class="btn btn-secondary rounded-circle position-absolute bottom-0 end-0 m-2 p-0"
+                style="width: 32px; height: 32px"
+              >
+                +
+              </button>
+            </div>
+
+            <div class="card-body py-2">
+              <p class="card-text text-truncate mb-1 fw-bold">
+                {{ top?.name }}
+              </p>
+              <p class="card-text text-truncate small">{{ top?.price }} €</p>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+
+  <div class="container py-5" *ngIf="meals" style="margin-top: -70px">
+    <ng-container *ngFor="let category of getMealCategories()">
+      <h1
+        class="mb-4"
+        *ngIf="meals[category]?.length > 0"
+        style="margin-top: 20px"
+      >
+        {{ category }} Menus
+      </h1>
+
+      <div class="row gy-4" *ngIf="meals[category]?.length > 0">
+        <div class="col-md-6" *ngFor="let item of meals[category]">
+          <div class="card h-800 shadow-sm">
+            <div class="row g-0 h-800">
+              <div class="col-8 p-3 d-flex flex-column">
+                <p class="card-text text-truncate mb-0">
+                  <b>{{ item.name }}</b>
+                </p>
+                <p class="card-text text-truncate small mb-1">
+                  {{ item.price | currency : "EUR" }}
+                </p>
+                <p class="card-text text-muted flex-grow-1">
+                  {{
+                    item.description.length > 20
+                      ? (item.description | slice : 0 : 100) + "..."
+                      : item.description
+                  }}
+                </p>
+              </div>
+
+              <div
+                class="col-4 card-img-container d-flex justify-content-center align-items-center"
+              >
+                <img
+                  src="http://localhost:3000/{{ item.images[0] }}"
+                  (click)="openMeal(item?._id)"
+                  style="width: 150px"
+                  alt="..."
+                  class="img-fluid rounded-end ms-auto"
+                />
+
+                <button
+                  type="button"
+                  (click)="addToCart(item)"
+                  class="btn btn-secondary rounded-circle position-absolute bottom-0 end-0 m-3 p-0"
+                  style="width: 32px; height: 32px"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+
+  <div class="modal rounded" id="informationModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-md modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body">
+          <div class="d-block main-content">
+            <img
+              src="http://localhost:3000/{{ restaurant?.images[0] }}"
+              alt="Image"
+              class="img-fluid rounded"
+              style="background-color: #b2fcff"
+            />
+
+            <div class="content-text p-4">
+              <p class="mb-1"><b>About</b>: {{ restaurant.about }}</p>
+              <p class="mb-1">
+                <b>Payment methods</b>
+                @for (item of restaurant.payment; track item) {
+                {{ item }}
+                }
+              </p>
+              <p class="mb-1"><b>Address</b>: {{ restaurant?.address }}</p>
+              <p class="mb-1">
+                <b>Number</b>: {{ restaurant?.contacts.phone }}
+              </p>
+              <p class="mb-1"><b>Email</b>: {{ restaurant?.contacts.email }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-reviews *ngIf="auth"></app-reviews>
+  <app-show-reviews></app-show-reviews>
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+</body>

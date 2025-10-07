@@ -1,0 +1,173 @@
+
+<div class="sticky-top bg-white shadow-sm">
+    <app-navbar></app-navbar>
+</div>
+
+<div class="bg-light py-5">
+    <div class="container">
+
+        <img src="http://localhost:3000/images/back2.png" (click)="goBack()"
+            style="max-width: 30px; margin-left: 10px;"> <br> <br>
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-7">
+                <div class="bg-white rounded-4 shadow-sm p-4 mb-4">
+                    <h5 class="fw-bold mb-3">Detalhes da entrega</h5>
+
+                    <div class="mb-2">
+                    <strong>👤 Cliente:</strong> {{ order.customerFirstName }} {{ order.customerLastName }}
+                    </div>
+
+                    <div class="mb-2">
+                    <strong>📅 Data:</strong> {{ order.date }}
+                    </div>
+
+                    <div class="mb-2">
+                    <strong>📧 Email:</strong> {{ order.customerEmail }}
+                    </div>
+
+                    <div class="mb-2">
+                    <strong>💳 Pagamento:</strong> 
+                    <span>
+                        {{ order.paid ? 'Pago' : 'Pendente' }}
+                    </span>
+                    </div>
+
+                    <div class="mb-2">
+                    <strong>📦 Estado:</strong> 
+                    <span [ngClass]="{
+                        'badge bg-warning text-dark': order.state === 'Em processamento',
+                        'badge bg-success': order.state === 'Concluído',
+                        'badge bg-secondary': order.state === 'Cancelado'
+                    }">
+                        {{ order.state }}
+                    </span>
+                    </div>
+
+                    <div *ngIf="!order.address || order.address == null" class="mt-2 text-danger fw-semibold">
+                    📍 Endereço não disponível
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-4 shadow-sm p-4 mb-4">
+                    <h5 class="fw-bold mb-3">Opções de entrega</h5>
+
+                    <div class="p-3 border rounded-3 d-flex align-items-center cursor-pointer" *ngIf="order.deliveryMethod === 'Domicílio'"
+                        [class.border-success]="deliveryMethod === 'Domicílio'" (click)="deliveryMethod = 'Domicílio'">
+                        <span class="me-2">📦</span> <span>Domicílio</span>
+                    </div>
+
+                    <div class="p-3 border rounded-3 d-flex align-items-center mt-2 cursor-pointer" *ngIf="order.deliveryMethod === 'Restaurante'"
+                        [class.border-success]="deliveryMethod === 'Restaurante'"
+                        (click)="deliveryMethod = 'Restaurante'">
+                        <span class="me-2">📦</span> <span>Restaurante</span>
+                    </div>
+
+                    @if (deliveryError) {
+                    <div class="text-danger small mt-2" style="margin-left: 5px;">Seleciona um método de entrega.</div>
+                    }
+                </div>
+                <div class="bg-white rounded-4 shadow-sm p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h5 class="fw-bold">Tipo Pagamento</h5>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="w-100 border rounded-4 text-start p-3 d-block cursor-pointer"
+                                [class.border-success]="paymentMethod">
+                                <div class="d-flex align-items-center">
+                                    <div>
+                                        @if (paymentMethod == "MBway") {
+                                            <div class="fw-bold">MBway</div>
+                                            <small class="text-muted">Já pagas-te com o MBway</small>
+                                        }
+
+                                        @if (paymentMethod == "Money") {
+                                            <div class="fw-bold">Dinheiro</div>
+                                            <small class="text-muted">Pagou na entrega</small>
+                                        }
+                                        
+                                        @if (paymentMethod == "Visa/Mastercard") {
+                                            <div class="fw-bold">Cartão de Crédito/Débito</div>
+                                            <small class="text-muted">Visa, MasterCard, etc.</small>
+                                        }
+                                       
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                        
+
+                        @if (paymentError) {
+                        <div class="text-danger small mt-2" style="margin-left: 5px;">Seleciona um método de pagamento.
+                        </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="bg-white rounded-4 shadow-sm p-4 mb-4">
+                    <div class="d-flex align-items-center mb-2">
+                        <img src="http://localhost:3000/{{restaurant.restaurant.images[0]}}" alt="Logo" width="80"
+                            class="me-2 rounded">
+
+                        <div>
+                            <strong>{{restaurant.restaurant.name}}</strong><br>
+                            <small class="text-muted">{{restaurant.restaurant.address}}</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-4 shadow-sm p-4 mb-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <i class="bi bi-cart"></i> Resumo da encomenda ({{order.items.length}} artigos)
+
+                        @for (item of order.items; track item) {
+                        <a class="nav-link py-3  d-flex align-items-center sidebar-link"
+                            style="color: rgb(176, 180, 184)">
+                            <img src="http://localhost:3000/images/cutlery.png" alt="Dashboard"
+                                style="width: 25px; margin-right: 12px" />
+                            {{item.name}}
+                            <span style="margin-left: 40px">Quantidade: {{item.quantity}}</span>
+                        </a>
+                        }
+                    </div>
+                    <i class="bi bi-chevron-down"></i>
+                </div>
+
+
+                <div class="bg-white rounded-4 shadow-sm p-4">
+                    <h5 class="fw-bold mb-3">Total do pedido</h5>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Subtotal</span><span>{{pricebeforeService}}€</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Serviço</span><span>2,50€</span>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between fw-bold fs-5">
+                        <span>Total</span><span>{{order.price}}€</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="informationModal" tabindex="-1" role="dialog" aria-labelledby="infoModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-md">
+                <div class="modal-content rounded-4 border-0 shadow-lg">
+                    <div class="modal-header border-0 pb-0">
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

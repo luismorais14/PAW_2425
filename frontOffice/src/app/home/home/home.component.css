@@ -1,0 +1,89 @@
+.topLine {
+  padding: 5px 10px 5px 0px;
+  background-color: hsl(180, 9%, 98%);
+}
+
+p {
+  margin: 0;
+}
+
+a:link,
+a:visited {
+  color: black;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+.navbar {
+  box-shadow: 0 10px 20px -20px gray;
+}
+
+.btn {
+  color: white;
+}
+
+.logoImg {
+  width: 40px;
+  height: 40px;
+}
+
+.logo {
+  padding-left: 20px;
+  gap: 10px;
+}
+
+.userIcon {
+  width: 35px;
+  height: 35px;
+}
+
+.buttons {
+  padding-right: 20px;
+  gap: 10px;
+}
+
+.search {
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 175, 89, 1) 61%,
+    rgba(201, 159, 6, 1) 100%
+  );
+}
+
+.text-md-end {
+  background-image: url("https://c.tfstatic.com/w_520,h_480,c_fill,q_auto,f_auto/tf-product/homepage-hero-2.1/fr-FR");
+  background-position-x: calc(50% + 14.9375rem);
+  width: 32.5rem;
+  right: 0;
+  position: absolute;
+  height: 30rem;
+  background-repeat: no-repeat;
+}
+
+.search-container {
+  position: relative;
+}
+
+.search-input {
+  height: 50px;
+  border-radius: 30px;
+  padding-left: 35px;
+  border: none;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: #888;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: bold;
+}

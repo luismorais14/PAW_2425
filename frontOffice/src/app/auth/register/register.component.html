@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT"
+      crossorigin="anonymous"
+    />
+  </head>
+
+  <body>
+    <div class="d-flex align-items-center me-auto ms-2">
+      <a href="/home" class="text-decoration-none">
+        <span class="fw-semibold fs-4 text-dark" style="letter-spacing: 0.5px">
+          Flaz<span class="text-success"> Company</span>
+        </span>
+      </a>
+    </div>
+
+    <div
+      class="container-fluid d-flex justify-content-center align-items-center h-100"
+    >
+      <div class="card border-1 rounded-5 overflow-hidden">
+        <div class="row g-0">
+          <div class="col-md-6 px-5 pt-5">
+            <div class="card-body">
+              <div class="col text-center mt-5 mb-3">
+                <p class="fs-1 fw-bold">Register</p>
+                <div class="form-floating mb-3">
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="floatingName"
+                    placeholder="your name..."
+                    [(ngModel)]="name"
+                  />
+                  <label for="floatingInput">Name</label>
+                </div>
+                <div class="form-floating mb-3">
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="floatingInput"
+                    placeholder="name@example.com"
+                    [(ngModel)]="email"
+                  />
+                  <label for="floatingInput">Email address</label>
+                </div>
+                <div class="form-floating mb-3">
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="floatingPassword"
+                    placeholder="Password"
+                    [(ngModel)]="password"
+                  />
+                  <label for="floatingPassword">Password</label>
+                </div>
+
+                @if (registerErrorMsg) {
+                <span class="text-danger d-block">{{ registerErrorMsg }}</span>
+                <br />
+                }
+
+                <button
+                  type="submit"
+                  class="btn btn-outline-primary w-100 mb-3"
+                  id="submitBtn"
+                  (click)="register()"
+                >
+                  Register
+                </button>
+                <hr />
+                <br />
+                <p class="fs-6">
+                  Already have an account?
+                  <a href="http://localhost:4200/login">Sign In</a>
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 d-none d-md-block">
+            <img
+              src="../../../../public/pngtree-aesthetic-food-arrangement-on-yellow-background-–-exceptional-quality-picture-idea-photo-image_39522698.jpg"
+              alt="login illustration"
+              class="img-fluid w-100 h-100 object-fit-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

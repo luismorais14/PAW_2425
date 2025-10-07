@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="/stylesheets/employeeContent.css" rel="stylesheet" />
+
+</head>
+
+<body>
+    <%-include('../partials/navbar', {restaurantName: name})%>
+
+        <div class="content">
+
+            <div id="mealError" class="alert alert-danger d-none" role="alert"></div>
+
+            <h2>Editing Order "<%=order.id%>"</h2>
+
+            <ul class="nav nav-underline">
+                <li class="nav-item">
+                    <a class="nav-link text-dark" href="#Custom">Custom</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark" href="#Payment">Payment</a>
+                </li>
+            </ul>
+
+            <br>
+
+            <form class="row g-3" method="POST" id="myForm" action="/restaurant/<%= id %>/editOrder/<%=order._id%>">
+
+                <h5>Meals</h5>
+                
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                        <tr>
+                            <th scope="col" class="text-secondary-emphasis">Product</th>
+                            <th scope="col" class="text-secondary-emphasis">Name</th>
+                            <th scope="col" class="text-secondary-emphasis">Category</th>
+                            <th scope="col" class="text-secondary-emphasis">Amount</th>
+                            <th scope="col" class="text-secondary-emphasis">Price</th>
+                            <th scope="col"></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                            <% Object.keys(meals).forEach(category => { 
+                                if (meals[category].length > 0) { 
+                                    meals[category].forEach(meal => { %>
+                                        <tr>
+                                            <td>
+                                                <% if (meal.images && meal.images.length > 0) { %>
+                                                    <img src="<%= meal.images[0] %>" class="rounded-circle img-fluid" style="width: 40px; height: 40px;">
+                                                <% } else { %>
+                                                    <img src="/images/flaz_logo.png" class="rounded-circle img-fluid" style="width: 40px; height: 40px;">
+                                                <% } %>
+                                            </td>
+                                            <td><%= meal.name %></td>
+                                            <td><%= meal.category %></td>
+                                            <td>
+                                                <%
+                                                    let isSelected = false;
+                                                    let value = 0.5;
+
+                                                    order.items.forEach(item => {
+                                                        if (String(item.idMeal) === String(meal._id)) {
+                                                            value = item.quantity;
+                                                            isSelected = true;
+                                                        }
+                                                    }); %>
+
+                                                    <% if (isSelected) { %>
+                                                        <% if (meal.notUseMultiply === "on") { %>
+                                                            <input type="number" class="form-control form-control-sm" min="1" step="1" value="<%= value %>" name="mealQuantity_<%= meal._id %>" style="max-width: 80px;">
+                                                        <% } else { %>
+                                                            <input type="number" class="form-control form-control-sm" min="0.5" step="0.5" value="<%= value %>" name="mealQuantity_<%= meal._id %>" style="max-width: 80px;">
+                                                        <% } %>
+                                                    <% } else { %>
+                                                        <% if (meal.notUseMultiply === "on") { %>
+                                                            <input type="number" class="form-control form-control-sm" min="1" step="1" value="1" name="mealQuantity_<%= meal._id %>" style="max-width: 80px;">
+                                                        <% } else { %>
+                                                            <input type="number" class="form-control form-control-sm" min="0.5" step="0.5" value="0.5" name="mealQuantity_<%= meal._id %>" style="max-width: 80px;">
+                                                        <% } %>
+                                                    <% } %>
+                                                    <input type="hidden" class="notUseMultiplyFlag" value="<%= meal.notUseMultiply %>">
+                                            </td>
+                                            <td><%= meal.price %> €</td>
+                                            <td>
+                                                <%  let option = false;
+                                                    order.items.forEach(item => {
+                                                        if (String(item.idMeal) === String(meal._id)) {
+                                                            option = true;
+                                                        }
+                                                    }); %>
+                                                    
+                                                <% if (option == true) { %>
+                                                    <input class="form-check-input row-checkbox" type="checkbox" name="selectedMeals" value="<%= meal._id %>" data-notUseMultiply="<%= meal.notUseMultiply %>" data-multiply="<%= meal.multiply %>" checked>
+                                                <%} else { %>
+                                                    <input class="form-check-input row-checkbox" type="checkbox" name="selectedMeals" value="<%= meal._id %>" data-notUseMultiply="<%= meal.notUseMultiply %>" data-multiply="<%= meal.multiply %>">
+                                                <% } %>
+                                            </td>                                    
+                                        </tr>
+                                    <% }) %>
+                                <% } %>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h5 id="Custom">Custom Information</h5>
+
+                <input type="hidden" name="restaurantId" value="<%= id %>">
+
+                <div class="col-md-6">
+                    <label for="customerFirstName" class="form-label">First Name*</label>
+                    <input type="customerFirstName" class="form-control" id="customerFirstName" name="customerFirstName"
+                        value="<%=order.customerFirstName%>">
+                </div>
+
+                <div class="col-md-6">
+                    <label for="customerLastName" class="form-label">Last Name*</label>
+                    <input type="customerLastName" class="form-control" id="customerLastName" name="customerLastName"
+                        value="<%=order.customerLastName%>">
+                </div>
+
+                <div class="col-12">
+                    <label for="inputAddress" class="form-label">Address</label>
+                    <input type="customerAddress" class="form-control" id="customerAddress" placeholder="1234 Main St"
+                        name="customerAddress" value="<%=order.customerAddress%>">
+                </div>
+
+                <div class="col-md-6">
+                    <label for="customerEmail" class="form-label">Email</label>
+                    <input type="customerEmail" class="form-control" id="customerEmail" name="customerEmail"
+                        value="<%=order.customerEmail%>">
+                </div>
+
+                <div class="col-md-6">
+                    <label for="customerPhone" class="form-label">Phone</label>
+                    <input type="customerPhone" class="form-control" id="customerPhone" name="customerPhone"
+                        value="<%=order.customerPhone%>">
+                </div>
+
+                <br> <br> <br> <br>
+                <h5 id="Payment">Payment Information</h5>
+
+                <h6 id="total">Total Price is: </h6>
+
+                <div class="col-md-6">
+                    <label for="inputState" class="form-label">Payment Method*</label>
+                    <select id="inputState" class="form-select" name="paymentMethod" value="<%=order.paymentMethod%>">
+                        <% restaurant.payment.forEach(method => { %>
+                            <% if (order.paymentMethod == method.toString()) { %>
+                                <option value="<%=method.toString()%>" selected><%=method.toString()%></option>
+                            <%} else { %>
+                                <option value="<%=method.toString()%>"><%=method.toString()%></option>
+                            <%} %>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="inputState" class="form-label">Is it paid?*</label>
+                    <select id="inputState" class="form-select" name="paid">
+                        <% if (order.paid==true) { %>
+                            <option value="true" selected>Yes</option>
+                            <option value="false">No</option>
+                            <% } else { %>
+                                <option value="true">Yes</option>
+                                <option value="false" selected>No</option>
+                                <% } %>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                        <label for="inputState" class="form-label">State*</label>
+                        <select id="inputState" class="form-select" name="state">
+                            <% if (order.state == 'delivered') { %>
+                                <option value="delivered" selected>delivered</option>
+                                <option value="not delivered">not delivered</option>
+                                <option value="cancel">cancel</option>
+                            <% } else if (order.state == 'not delivered') { %>
+                                <option value="delivered">delivered</option>
+                                <option value="not delivered" selected>not delivered</option>
+                                <option value="cancel">cancel</option>
+                            <% } else { %>
+                                <option value="delivered">delivered</option>
+                                <option value="not delivered">not delivered</option>
+                                <option value="cancel" selected>cancel</option>
+                            <% } %>
+                        </select>                
+                    </div>
+
+                <br> <br> <br> <br>
+
+                <br> <br> 
+
+                <div class="col-12 d-flex flex-wrap">
+                    <button type="submit" class="btn btn-primary">Edit Order</button>
+                    <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#removeModal" style="margin-left: 20px;">Remove Order</button>
+                </div>
+            </form>
+
+    
+        </div>
+
+        <br>
+        
+        <div class="modal" tabindex="-1" id="removeModal">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Warning</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Are you sure you want to remove this order?</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+
+                        <form method="POST" action="/restaurant/<%= id %>/removeOrder/<%= order._id %>">
+                            <input type="hidden" name="restaurantId" value="<%= id %>">
+                            <button type="submit" class="btn btn-danger">Remove Order</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="/javascript/orders.js"></script>
+</body>
+
+</html>

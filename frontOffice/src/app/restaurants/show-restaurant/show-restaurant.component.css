@@ -1,0 +1,29 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    padding: 20px;
+    color: #333;
+  }
+
+  h1 {
+    font-size: 24px;
+    font-weight: bold;
+  }
+
+  .rating {
+    font-weight: bold;
+  }
+
+  .gray {
+    color: #777;
+  }
+
+  .info {
+    margin-top: 5px;
+    font-size: 14px;
+  }
+
+  a {
+    color: #1a0dab;
+    text-decoration: underline;
+    cursor: pointer;
+  }

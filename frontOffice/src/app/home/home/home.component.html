@@ -1,0 +1,97 @@
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
+
+<app-navbar></app-navbar>
+
+<div class="container my-5">
+  <div
+    *ngIf="orderSuccess"
+    class="alert alert-success alert-dismissible fade show mt-3"
+    role="alert"
+  >
+    Encomenda concluída com sucesso!
+    <button
+      type="button"
+      class="btn-close"
+      data-bs-dismiss="alert"
+      aria-label="Close"
+    ></button>
+  </div>
+
+  <div class="card border-0 py-5 text-white rounded-4 overflow-hidden search">
+    <div class="card-body p-5">
+      <div class="row align-items-center">
+        <div class="col-md-7">
+          <p class="fs-1 fw-bold pb-4">
+            Discover and book the best restaurants
+          </p>
+        </div>
+        <div class="col-md-5 text-center text-md-end"></div>
+        <div class="col-md-6">
+          <div class="card border-0">
+            <div class="input-group search-container">
+              <span class="input-group-text bg-white border-end-0">
+                <i class="fas fa-search text-secondary"></i>
+              </span>
+              <input
+                type="text"
+                class="form-control border-start-0 border-end-0 search-input"
+                placeholder="Restaurant name..."
+                aria-label="Pesquisar"
+                [(ngModel)]="searchTerm"
+              />
+              <button
+                class="btn btn-success px-4 fw-bold"
+                type="button"
+                (click)="searchRestaurants()"
+              >
+                SEARCH
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <h1 class="my-4">Restaurants on FLAZ</h1>
+  @if (restaurants.length > 0) {
+  <div class="row g-3" id="restaurantsRow">
+    @for (restaurant of restaurants; track restaurant.name) {
+    <div class="col-6 col-sm-6 col-md-6 col-lg-4 col-xl-3">
+      <div class="card h-100 border-0">
+        <a [href]="'http://localhost:4200/restaurant/' + restaurant._id">
+          <div class="overflow-hidden position-relative" style="height: 230px">
+            <img
+              src="http://localhost:3000/{{restaurant.images?.[0]}}"
+              class="card-img-top h-100 object-fit-cover"
+              style="background-color: rgb(233, 227, 220)"
+              alt="..."
+            />
+          </div>
+          <div class="card-body py-2">
+            <p class="card-text text-truncate mb-1 fw-bold">
+              {{ restaurant.name }}
+            </p>
+          </div>
+        </a>
+      </div>
+    </div>
+    }
+  </div>
+  } @else {
+  <div>
+    <p class="fs-1">No restaurants.</p>
+  </div>
+  }
+</div>
+
+<script
+  src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO"
+  crossorigin="anonymous"
+></script>

@@ -1,0 +1,23 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f8f4f4 !important;
+}
+
+.content {
+    margin-top: 10px;
+    margin-left: 260px;
+    padding: 20px;
+}
+
+.containerGraph {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    padding: 20px;
+}
+
+#myChart2 {
+    margin: 0 auto;
+    max-width: 400px !important;
+    max-height: 400px !important;
+}
